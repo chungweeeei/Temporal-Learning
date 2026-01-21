@@ -26,8 +26,6 @@ func main() {
 		log.Fatalln("Unable to execute workflow", err)
 	}
 
-	log.Println("Started sleep-for-days workflow", "WorkflowID", we.GetID(), "RunID", we.GetRunID())
-
 	// Synchronously wait for the workflow completion (will run indefinitely until it receives a signal)
 	var result string
 	err = we.Get(context.Background(), &result)

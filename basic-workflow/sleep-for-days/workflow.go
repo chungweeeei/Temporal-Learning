@@ -1,11 +1,8 @@
 package sleepfordays
 
 import (
-	"context"
-	"fmt"
 	"time"
 
-	"go.temporal.io/sdk/activity"
 	"go.temporal.io/sdk/workflow"
 )
 
@@ -15,12 +12,17 @@ func SleepForDaysWorkflow(ctx workflow.Context) (string, error) {
 	})
 
 	isComplete := false
+
+	// Register a signal channel to receive "complete" signal
 	sigChan := workflow.GetSignalChannel(ctx, "complete")
 
 	for !isComplete {
 		workflow.ExecuteActivity(ctx, SendEmailActivity, "Sleeping for 30 days")
-		// Temporal Selector can listen on multiple Future(Like Timer / Activity Result)
+
+		// Temporal workflow selectors allow workflows to wait on multiple events simultaneously
 		selector := workflow.NewSelector(ctx)
+
+		// Add a Timer Future and Signal Receive Channel to the Selector
 		selector.AddFuture(workflow.NewTimer(ctx, 1*time.Minute), func(f workflow.Future) {})
 		selector.AddReceive(sigChan, func(c workflow.ReceiveChannel, more bool) {
 			isComplete = true
@@ -31,10 +33,4 @@ func SleepForDaysWorkflow(ctx workflow.Context) (string, error) {
 	}
 
 	return "done", nil
-}
-
-// A stub Activity for sending an email.
-func SendEmailActivity(ctx context.Context, msg string) error {
-	activity.GetLogger(ctx).Info(fmt.Sprintf(`Sending email: "%v"\n`, msg))
-	return nil
 }

@@ -2,7 +2,7 @@ package main
 
 import (
 	"log"
-	helloworld "start-delay"
+	"startDelay"
 
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/worker"
@@ -20,8 +20,8 @@ func main() {
 
 	w := worker.New(c, "startdelay", worker.Options{})
 
-	w.RegisterWorkflow(helloworld.Workflow)
-	w.RegisterActivity(helloworld.Activity)
+	w.RegisterWorkflow(startDelay.Workflow)
+	w.RegisterActivity(startDelay.Activity)
 
 	err = w.Run(worker.InterruptCh())
 	if err != nil {

@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	cancellation "interrupt-project"
+	"interrupt-project"
 	"log"
 
 	"go.temporal.io/sdk/client"
@@ -17,10 +17,10 @@ func main() {
 	}
 	defer temporalClient.Close()
 	workflowOptions := client.StartWorkflowOptions{
-		ID:        cancellation.WorkflowId,
-		TaskQueue: cancellation.TaskQueueName,
+		ID:        interrupt.WorkflowId,
+		TaskQueue: interrupt.TaskQueueName,
 	}
-	we, err := temporalClient.ExecuteWorkflow(context.Background(), workflowOptions, cancellation.YourWorkflow)
+	we, err := temporalClient.ExecuteWorkflow(context.Background(), workflowOptions, interrupt.YourWorkflow)
 	if err != nil {
 		log.Fatalln("Unable to execute workflow", err)
 	}

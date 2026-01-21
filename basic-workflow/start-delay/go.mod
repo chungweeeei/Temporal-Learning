@@ -1,4 +1,4 @@
-module start-delay
+module startDelay
 
 go 1.25.5
 

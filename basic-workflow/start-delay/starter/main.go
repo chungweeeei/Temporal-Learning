@@ -3,7 +3,7 @@ package main
 import (
 	"context"
 	"log"
-	helloworld "start-delay"
+	"startDelay"
 	"time"
 
 	"github.com/pborman/uuid"
@@ -23,11 +23,11 @@ func main() {
 	workflowOptions := client.StartWorkflowOptions{
 		ID:        "startdelay_" + uuid.New(),
 		TaskQueue: "startdelay",
-		// The first workflow task will be dispatched in 5 minutes
-		StartDelay: 5 * time.Minute,
+		// The first workflow task will be dispatched in 1 minute
+		StartDelay: 1 * time.Minute,
 	}
 
-	we, err := c.ExecuteWorkflow(context.Background(), workflowOptions, helloworld.Workflow, "from a delayed workflow")
+	we, err := c.ExecuteWorkflow(context.Background(), workflowOptions, startDelay.Workflow, "from a delayed workflow")
 	if err != nil {
 		log.Fatalln("Unable to execute workflow", err)
 	}

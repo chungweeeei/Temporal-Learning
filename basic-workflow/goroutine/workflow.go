@@ -2,13 +2,14 @@ package goroutine
 
 import (
 	"fmt"
-	"math/rand"
 	"time"
 
 	"go.temporal.io/sdk/workflow"
 )
 
 func SampleGoroutineWorkflow(ctx workflow.Context, parallelism int) (results []string, err error) {
+
+	logger := workflow.GetLogger(ctx)
 
 	ao := workflow.ActivityOptions{
 		StartToCloseTimeout: 10 * time.Second,
@@ -40,15 +41,7 @@ func SampleGoroutineWorkflow(ctx workflow.Context, parallelism int) (results []s
 	_ = workflow.Await(ctx, func() bool {
 		return err != nil || len(results) == parallelism
 	})
+
+	logger.Info("Results", results)
 	return
-}
-
-func Step1(input string) (output string, err error) {
-	time.Sleep(time.Duration(rand.Intn(10)) * time.Second)
-	return input + ", Step1", nil
-}
-
-func Step2(input string) (output string, err error) {
-	time.Sleep(time.Duration(rand.Intn(10)) * time.Second)
-	return input + ", Step2", nil
 }

@@ -1,4 +1,4 @@
-package cancellation
+package interrupt
 
 import (
 	"context"

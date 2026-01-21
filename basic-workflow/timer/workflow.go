@@ -1,11 +1,8 @@
 package timer
 
 import (
-	"context"
-	"math/rand"
 	"time"
 
-	"go.temporal.io/sdk/activity"
 	"go.temporal.io/sdk/workflow"
 )
 
@@ -42,27 +39,11 @@ func SampleTimerWorkflow(ctx workflow.Context, processingTimeThreshold time.Dura
 	// selector.Select(ctx)，一次只消耗掉了一個事件。
 	selector.Select(ctx)
 
-	// 如果OrderProcessingActivity還沒完成, 繼續等它完成.
+	// 如果OrderProcessingActivicty還沒完成, 繼續等它完成.
 	if !processingDone {
 		selector.Select(ctx)
 	}
 
 	workflow.GetLogger(ctx).Info("Workflow completed.")
-	return nil
-}
-
-func OrderProcessingActivity(ctx context.Context) error {
-	logger := activity.GetLogger(ctx)
-	logger.Info("OrderProcessingActivity processing started.")
-
-	timeNeededToProcess := time.Second * time.Duration(rand.Intn(10))
-	time.Sleep(timeNeededToProcess)
-
-	logger.Info("OrderProcessingActivity done.", "duration", timeNeededToProcess)
-	return nil
-}
-
-func SendEmailActivity(ctx context.Context) error {
-	activity.GetLogger(ctx).Info("SendEmailActivity sending notification email as the process takes long time.")
 	return nil
 }
